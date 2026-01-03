@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>덴탈 커뮤니케이션 & AI 케어 마스터 과정</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #C9941A;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #C9941A;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #C9941A 0%, #E6B422 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(201, 148, 26, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #FFF9F0 0%, #FFEFD5 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(212,165,116,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -400px;
+            right: -400px;
+        }
+
+        .hero-content {
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #2C2C2C;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 .highlight {
+            color: #C9941A;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            max-width: 600px;
+        }
+
+        section {
+            padding: 6rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2C2C2C;
+            margin-bottom: 3rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .problem-section {
+            background: #fff;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .problem-card {
+            background: #FFFBF5;
+            padding: 2rem;
+            border-radius: 20px;
+            border-left: 4px solid #C9941A;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .problem-card h3 {
+            color: #C9941A;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .solution-section {
+            background: linear-gradient(135deg, #FFF9F0 0%, #FFEFD5 100%);
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .solution-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .solution-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #C9941A 0%, #E6B422 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+
+        .solution-content h3 {
+            font-size: 1.8rem;
+            color: #2C2C2C;
+            margin-bottom: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #C9941A;
+            margin-bottom: 1rem;
+        }
+
+        .ai-section {
+            background: linear-gradient(135deg, #2C2C2C 0%, #3D3D3D 100%);
+            color: white;
+        }
+
+        .ai-section .section-title,
+        .ai-section .section-subtitle {
+            color: white;
+        }
+
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .ai-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .ai-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .ai-card h3 {
+            color: #E6B422;
+            margin-bottom: 1rem;
+        }
+
+        .results-section {
+            background: white;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .result-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .result-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #C9941A;
+        }
+
+        .result-item h3 {
+            color: #2C2C2C;
+            margin-bottom: 0.5rem;
+        }
+
+        .target-section {
+            background: #FFFBF5;
+        }
+
+        .target-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .target-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .target-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .target-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .target-card ul li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .target-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #C9941A;
+            font-weight: bold;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #C9941A 0%, #E6B422 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-section .cta-button {
+            background: white;
+            color: #C9941A;
+            font-size: 1.1rem;
+            padding: 1rem 3rem;
+        }
+
+        footer {
+            background: #2C2C2C;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .solution-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .logo {
+                font-size: 0.9rem;
+            }
+
+            nav .cta-button {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">덴탈 커뮤니케이션 & AI 케어 마스터 과정</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">과정소개</a></li>
+                <li><a href="#program">프로그램</a></li>
+                <li><a href="#ai">AI Talk</a></li>
+                <li><a href="#target">교육대상</a></li>
+                <li><a href="#results">기대효과</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴">☰</button>
+            <a href="#contact" class="cta-button">문의하기</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>
+                치과의 신뢰는<br>
+                <span class="highlight">사람에게서 시작되고,<br>
+                AI로 지속됩니다</span>
+            </h1>
+            <p>덴탈 커뮤니케이션 & AI 케어 마스터 과정</p>
+            <p class="hero-subtitle">
+                치과를 치료 공간에서 신뢰가 축적되는 관계 공간으로 전환시키는 실전형 교육 프로그램
+            </p>
+            <a href="#about" class="cta-button" style="display: inline-block; margin-top: 1rem;">자세히 알아보기</a>
+        </div>
+    </section>
+
+    <section class="problem-section" id="about">
+        <div class="container">
+            <h2 class="section-title">이런 고민을 하고 계신가요?</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>💭 치료는 잘했는데...</h3>
+                    <p>환자의 표정이 끝까지 편하지 않았던 순간</p>
+                </div>
+                <div class="problem-card">
+                    <h3>🤔 충분히 설명했는데...</h3>
+                    <p>"조금 더 생각해볼게요"라며 돌아서는 환자</p>
+                </div>
+                <div class="problem-card">
+                    <h3>😔 불만은 없다고 했는데...</h3>
+                    <p>다시는 오지 않는 환자</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem; text-align: center;">
+                <h3 style="font-size: 2rem; color: #C9941A; margin-bottom: 2rem;">
+                    "환자는 기술이 아닌 '경험'을 기억합니다"
+                </h3>
+                <p style="font-size: 1.3rem; color: #666; max-width: 800px; margin: 0 auto;">
+                    어떻게 설명받았는지, 얼마나 존중받았는지,<br>
+                    이 병원이 나를 이해하려 했는지를 말입니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="solution-section">
+        <div class="container">
+            <h2 class="section-title">왜 좋은 교육도 현장을 바꾸지 못할까요?</h2>
+            
+            <div style="max-width: 800px; margin: 0 auto; text-align: center; margin-bottom: 4rem;">
+                <div style="background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔄</div>
+                    <h3 style="color: #C9941A; font-size: 1.5rem; margin-bottom: 1rem;">반복되는 실패의 사이클</h3>
+                    <div style="text-align: left; margin-top: 2rem;">
+                        <p style="margin-bottom: 1rem;">✓ 교육 당일에는 모두가 공감하고 다짐합니다</p>
+                        <p style="margin-bottom: 1rem;">✓ 1~2주 후, 현장은 다시 예전 방식으로...</p>
+                        <p style="margin-bottom: 1rem;">✓ 직원마다 이해와 적용이 달라집니다</p>
+                        <p style="margin-bottom: 1rem;">✓ 원장은 같은 설명을 반복합니다</p>
+                    </div>
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: #FFFBF5; border-radius: 10px;">
+                        <p style="color: #C9941A; font-weight: 600;">
+                            교육은 있었지만, 기준을 붙잡아주는 시스템이 없었습니다
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; font-size: 2rem; margin-bottom: 3rem;">우리의 해법은 다릅니다</h3>
+            
+            <div class="solution-grid">
+                <div class="solution-content">
+                    <div class="solution-icon">👥</div>
+                    <h3>사람의 정렬</h3>
+                    <h4 style="color: #C9941A; margin-bottom: 1rem;">Offline Training</h4>
+                    <p>원장과 직원의 태도, 언어, 소통 방식을 근본적으로 정렬합니다.</p>
+                    <ul style="margin-top: 1rem; line-height: 2;">
+                        <li>환자 심리 중심 커뮤니케이션</li>
+                        <li>역할별 소통 구조 설계</li>
+                        <li>실제 상황 롤플레이</li>
+                    </ul>
+                </div>
+                <div class="solution-content">
+                    <div class="solution-icon">🤖</div>
+                    <h3>AI의 지속</h3>
+                    <h4 style="color: #C9941A; margin-bottom: 1rem;">AI Solution</h4>
+                    <p>그 기준이 24시간 병원 안에서 흔들리지 않도록 고정합니다.</p>
+                    <ul style="margin-top: 1rem; line-height: 2;">
+                        <li>원장 AI Talk 시스템</li>
+                        <li>실시간 기준 제시</li>
+                        <li>신입 교육 자동화</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section" id="program">
+        <div class="container">
+            <h2 class="section-title">마스터 과정 커리큘럼</h2>
+            <p class="section-subtitle">5단계 체계적 교육으로 병원의 소통 기준을 완성합니다</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>STEP 1</h3>
+                    <h4 style="margin-bottom: 1rem;">환자 심리 구조 이해</h4>
+                    <p>두려움, 비용 불안, 정보 비대칭, 존중 욕구를 구조적으로 학습합니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>STEP 2</h3>
+                    <h4 style="margin-bottom: 1rem;">역할별 커뮤니케이션 설계</h4>
+                    <p>데스크, 간호사, 원장의 역할에 맞는 소통 기준을 만듭니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎭</div>
+                    <h3>STEP 3</h3>
+                    <h4 style="margin-bottom: 1rem;">실제 환자 상황 롤플레이</h4>
+                    <p>비용 망설임, 결정 미루기 등 실제 상황을 직접 체감합니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>STEP 4</h3>
+                    <h4 style="margin-bottom: 1rem;">병원별 소통 기준 정리</h4>
+                    <p>우리 병원만의 고유한 커뮤니케이션 원칙을 문서화합니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>STEP 5</h3>
+                    <h4 style="margin-bottom: 1rem;">원장 AI Talk 실습</h4>
+                    <p>AI를 세팅하고 실제 상황에서 활용하는 법을 익힙니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ai-section" id="ai">
+        <div class="container">
+            <h2 class="section-title">원장 AI Talk</h2>
+            <p class="section-subtitle">24시간 작동하는 '디지털 분신 원장'</p>
+            
+            <div style="max-width: 800px; margin: 0 auto 4rem; text-align: center;">
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    원장의 진료 철학, 설명 기준, 환자 대응 원칙을 학습한<br>
+                    AI 커뮤니케이션 파트너입니다.<br>
+                    단순한 챗봇이 아닙니다.
+                </p>
+            </div>
+
+            <div class="ai-features">
+                <div class="ai-card">
+                    <div class="ai-card-icon">⏰</div>
+                    <h3>실시간 가이드</h3>
+                    <p>"이 상황에서 원장님이라면 어떻게 설명하실까요?"와 같은 즉각적인 질문에 기준을 제시합니다.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-card-icon">👤</div>
+                    <h3>신입 직원 교육</h3>
+                    <p>원장의 반복 설명 없이 AI가 병원의 소통 기준을 일관되게 전달합니다.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-card-icon">🛡️</div>
+                    <h3>원장 부재 시 안전장치</h3>
+                    <p>직원이 혼자 판단하지 않도록 기준을 제시하여 상담의 질을 유지합니다.</p>
+                </div>
+                <div class="ai-card">
+                    <div class="ai-card-icon">⚙️</div>
+                    <h3>병원 기준 고도화</h3>
+                    <p>우리 병원만의 표현, 반드시 지켜야 할 원칙을 AI에 학습시킵니다.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem; text-align: center; padding: 2rem; background: rgba(255,255,255,0.1); border-radius: 20px;">
+                <h3 style="color: #E6B422; font-size: 1.8rem; margin-bottom: 1rem;">
+                    교육이 '상시 작동하는 시스템'으로 전환됩니다
+                </h3>
+                <p style="font-size: 1.1rem;">
+                    1회성 이벤트가 아닌, 병원에 영구적으로 남는 신뢰 시스템을 구축합니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="results-section" id="results">
+        <div class="container">
+            <h2 class="section-title">이 과정을 통해 기대할 수 있는 변화</h2>
+            
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="result-icon">🧠</div>
+                    <h3>환자 이해도 상승</h3>
+                    <p>설명 이해도와 신뢰도가 눈에 띄게 향상됩니다</p>
+                </div>
+                <div class="result-item">
+                    <div class="result-icon">💬</div>
+                    <h3>갈등 감소</h3>
+                    <p>상담 과정의 불필요한 마찰이 줄어듭니다</p>
+                </div>
+                <div class="result-item">
+                    <div class="result-icon">👥</div>
+                    <h3>일관성 확보</h3>
+                    <p>직원 응대가 하나의 기준으로 통일됩니다</p>
+                </div>
+                <div class="result-item">
+                    <div class="result-icon">🔄</div>
+                    <h3>재방문율 증가</h3>
+                    <p>신뢰를 기반으로 충성 환자가 늘어납니다</p>
+                </div>
+                <div class="result-item">
+                    <div class="result-icon">😌</div>
+                    <h3>원장 부담 감소</h3>
+                    <p>반복 설명에서 벗어나 진료에 집중합니다</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem; text-align: center; max-width: 800px; margin-left: auto; margin-right: auto;">
+                <div style="background: linear-gradient(135deg, #FFF9F0 0%, #FFEFD5 100%); padding: 3rem; border-radius: 20px;">
+                    <h3 style="color: #C9941A; font-size: 1.8rem; margin-bottom: 1rem;">
+                        결과적으로
+                    </h3>
+                    <p style="font-size: 1.3rem; color: #333; line-height: 1.8;">
+                        병원의 분위기와 환자 반응이<br>
+                        눈에 띄게 달라집니다
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="target-section" id="target">
+        <div class="container">
+            <h2 class="section-title">교육 대상 및 역할별 기대 효과</h2>
+            <p class="section-subtitle">원장, 간호사, 상담사 모두가 함께 성장하는 팀 기반 교육</p>
+            
+            <div class="target-grid">
+                <div class="target-card" style="text-align: left;">
+                    <div style="text-align: center; font-size: 3.5rem; margin-bottom: 1rem;">👨‍⚕️</div>
+                    <h3 style="color: #C9941A; font-size: 1.5rem; margin-bottom: 1rem; text-align: center;">원장</h3>
+                    
+                    <h4 style="color: #2C2C2C; margin-top: 1.5rem; margin-bottom: 0.8rem;">이런 분들께 필요합니다</h4>
+                    <ul style="line-height: 1.8; margin-bottom: 1.5rem;">
+                        <li>치료는 잘하지만 환자 관계가 아쉬운 분</li>
+                        <li>직원들의 응대 기준을 하나로 만들고 싶은 분</li>
+                        <li>반복 설명에 지친 분</li>
+                    </ul>
+                    
+                    <h4 style="color: #2C2C2C; margin-bottom: 0.8rem;">교육 후 기대 효과</h4>
+                    <ul style="line-height: 1.8;">
+                        <li><strong>설명 효율화:</strong> 환자가 이해하는 설명 구조 습득</li>
+                        <li><strong>신뢰 구축:</strong> 설득이 아닌 '안심'을 주는 소통법</li>
+                        <li><strong>시스템화:</strong> 원장 부재 시에도 기준 유지</li>
+                        <li><strong>시간 확보:</strong> 반복 설명 감소로 진료 집중</li>
+                    </ul>
+                </div>
+
+                <div class="target-card" style="text-align: left;">
+                    <div style="text-align: center; font-size: 3.5rem; margin-bottom: 1rem;">👩‍⚕️</div>
+                    <h3 style="color: #C9941A; font-size: 1.5rem; margin-bottom: 1rem; text-align: center;">간호사</h3>
+                    
+                    <h4 style="color: #2C2C2C; margin-top: 1.5rem; margin-bottom: 0.8rem;">이런 분들께 필요합니다</h4>
+                    <ul style="line-height: 1.8; margin-bottom: 1.5rem;">
+                        <li>환자의 불안을 감지하지만 대응이 어려운 분</li>
+                        <li>치료 전후 환자 케어를 더 잘하고 싶은 분</li>
+                        <li>원장님 의도를 정확히 전달하고 싶은 분</li>
+                    </ul>
+                    
+                    <h4 style="color: #2C2C2C; margin-bottom: 0.8rem;">교육 후 기대 효과</h4>
+                    <ul style="line-height: 1.8;">
+                        <li><strong>감정 케어:</strong> 환자의 미묘한 신호 읽고 안정시키기</li>
+                        <li><strong>소통 자신감:</strong> 상황별 적절한 표현과 태도 습득</li>
+                        <li><strong>역할 명확화:</strong> 간호사로서의 소통 범위와 방법</li>
+                        <li><strong>팀워크 강화:</strong> 원장과 일관된 메시지 전달</li>
+                    </ul>
+                </div>
+
+                <div class="target-card" style="text-align: left;">
+                    <div style="text-align: center; font-size: 3.5rem; margin-bottom: 1rem;">💼</div>
+                    <h3 style="color: #C9941A; font-size: 1.5rem; margin-bottom: 1rem; text-align: center;">상담사 (코디네이터)</h3>
+                    
+                    <h4 style="color: #2C2C2C; margin-top: 1.5rem; margin-bottom: 0.8rem;">이런 분들께 필요합니다</h4>
+                    <ul style="line-height: 1.8; margin-bottom: 1.5rem;">
+                        <li>첫인상과 초기 신뢰 형성에 자신 없는 분</li>
+                        <li>비용 상담 시 환자 거부감을 줄이고 싶은 분</li>
+                        <li>환자가 결정을 미루는 이유를 알고 싶은 분</li>
+                    </ul>
+                    
+                    <h4 style="color: #2C2C2C; margin-bottom: 0.8rem;">교육 후 기대 효과</h4>
+                    <ul style="line-height: 1.8;">
+                        <li><strong>첫 3분 장악:</strong> 신뢰의 방향을 결정하는 초기 응대</li>
+                        <li><strong>비용 소통법:</strong> 가격이 아닌 가치로 설명하기</li>
+                        <li><strong>결정 촉진:</strong> 망설임의 진짜 이유 파악과 대응</li>
+                        <li><strong>재방문 유도:</strong> 한 번의 상담을 관계로 이어가기</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem; text-align: center; max-width: 900px; margin-left: auto; margin-right: auto;">
+                <div style="background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                    <h3 style="color: #C9941A; font-size: 1.8rem; margin-bottom: 1.5rem;">
+                        🤝 팀 전체가 함께 교육받아야 하는 이유
+                    </h3>
+                    <div style="text-align: left; max-width: 700px; margin: 0 auto;">
+                        <p style="margin-bottom: 1rem; line-height: 1.8;">
+                            <strong style="color: #C9941A;">✓ 통일된 소통 기준:</strong> 환자는 병원 전체를 하나로 경험합니다. 누구를 만나도 같은 기준, 같은 언어로 소통받을 때 신뢰가 형성됩니다.
+                        </p>
+                        <p style="margin-bottom: 1rem; line-height: 1.8;">
+                            <strong style="color: #C9941A;">✓ 역할 간 시너지:</strong> 원장의 설명 → 간호사의 케어 → 상담사의 후속 관리가 하나의 흐름으로 연결됩니다.
+                        </p>
+                        <p style="margin-bottom: 1rem; line-height: 1.8;">
+                            <strong style="color: #C9941A;">✓ 상호 이해 증진:</strong> 각 역할이 서로의 어려움과 중요성을 이해하면서 협력이 강화됩니다.
+                        </p>
+                        <p style="line-height: 1.8;">
+                            <strong style="color: #C9941A;">✓ 지속 가능한 변화:</strong> 원장 AI Talk 시스템으로 교육 효과가 일상에 자연스럽게 스며듭니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>당신의 철학이 작동하는 병원,<br>지금 시작하십시오</h2>
+            <p>환자 신뢰를 만드는 기준을 병원에 영구적으로 심는 시스템 교육</p>
+            <a href="mailto:jaiwshim@gmail.com" class="cta-button">과정 상세 정보 및 문의</a>
+            
+            <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.3);">
+                <p style="font-size: 1rem; opacity: 0.9;">
+                    이용식 회장 010-5012-2885 | 심재우 대표 010-2397-5734<br>
+                    jaiwshim@gmail.com
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 덴탈 커뮤니케이션 & AI 케어 마스터 과정. All rights reserved.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;">
+                치과의 신뢰는 사람에게서 시작되고, AI로 지속됩니다
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileMenuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.textContent = '☰';
+                });
+            });
+        }
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const targetId = this.getAttribute('href');
+                
+                if (targetId === '#' || targetId === '') {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                    return;
+                }
+                
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const header = document.querySelector('header');
+                    const headerHeight = header ? header.offsetHeight : 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update URL without triggering page reload
+                    if (history.pushState) {
+                        history.pushState(null, null, targetId);
+                    }
+                }
+                
+                return false;
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+            }
+        });
+    </script>
+</body>
+</html>
